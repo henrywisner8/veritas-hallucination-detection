@@ -1,0 +1,96 @@
+{
+  "name": "EvalLog",
+  "type": "object",
+  "properties": {
+    "prompt": {
+      "type": "string",
+      "description": "The input prompt sent to the AI"
+    },
+    "response": {
+      "type": "string",
+      "description": "The AI's response to the prompt"
+    },
+    "model": {
+      "type": "string",
+      "description": "The AI model that generated the response (e.g. gpt-4, claude-3)"
+    },
+    "endpoint": {
+      "type": "string",
+      "description": "The API endpoint or service label"
+    },
+    "hallucination_score": {
+      "type": "number",
+      "description": "Final score (lower of avg and min) from 0.0 to 1.0"
+    },
+    "hallucination_verdict": {
+      "type": "string",
+      "enum": [
+        "safe",
+        "low",
+        "medium",
+        "high"
+      ],
+      "description": "Categorical verdict based on the final score"
+    },
+    "judge_explanation": {
+      "type": "string",
+      "description": "Combined explanation from both judges"
+    },
+    "flagged_claims": {
+      "type": "array",
+      "description": "Specific claims flagged as potentially hallucinated",
+      "items": {
+        "type": "string"
+      }
+    },
+    "judge1_score": {
+      "type": "number",
+      "description": "Hallucination score from Judge 1"
+    },
+    "judge1_explanation": {
+      "type": "string",
+      "description": "Judge 1's explanation"
+    },
+    "judge1_flagged_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Claims flagged by Judge 1"
+    },
+    "judge2_score": {
+      "type": "number",
+      "description": "Hallucination score from Judge 2"
+    },
+    "judge2_explanation": {
+      "type": "string",
+      "description": "Judge 2's explanation"
+    },
+    "judge2_flagged_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Claims flagged by Judge 2"
+    },
+    "evaluation_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "evaluating",
+        "completed",
+        "error"
+      ],
+      "default": "pending",
+      "description": "Status of the evaluation process"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata from the webhook payload"
+    }
+  },
+  "required": [
+    "prompt",
+    "response"
+  ]
+}
